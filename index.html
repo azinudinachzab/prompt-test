@@ -33,6 +33,7 @@
     <div class="row">
       <input type="text" id="activityId" placeholder="Activity ID">
       <input type="text" id="profileId" placeholder="Profile ID">
+      <input type="text" id="imageURL" placeholder="Image URL (Optional)">
     </div>
     <textarea id="prompt" rows="6" placeholder="Enter your prompt here..."></textarea>
     <br /><br />
@@ -80,12 +81,13 @@
     function runTest() {
       const activityId = document.getElementById("activityId").value;
       const profileId = document.getElementById("profileId").value;
+      const imageURL = document.getElementById("imageURL").value;
       const prompt = document.getElementById("prompt").value;
 
       fetch("https://api-dev.ralla.io/api/v1/prompt", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ activity_id: activityId, profile_id: profileId, prompt })
+        body: JSON.stringify({ activity_id: activityId, profile_id: profileId, image_url: imageURL, prompt })
       })
         .then(res => res.json())
         .then(data => {
